@@ -53,14 +53,14 @@ function renderGame(focus=null){
  const c=cards(state),r=ROUNDS[state.round],revealed=!['deal','reveal'].includes(state.phase),pShown=state.dealt>=3?c.player:state.dealt>=1?[c.player[0]]:[],dShown=state.dealt>=4?c.dealer:state.dealt>=2?[c.dealer[0]]:[];
  let title='',copy='',controls='';
  if(state.phase==='deal'){const target=state.dealt%2===0?'お客様':'ディーラー';title=`${target}に、${state.dealt<2?'1':'2'}枚目を。`;copy='お客様 → ディーラーの順に、交互に配ります。';controls=button(`${target}に配る`,'deal');}
- if(state.phase==='reveal'){title='ディーラーのカードを確認。';copy=hand(c.player).natural?'お客様はブラックジャック！ ディーラーの表のカードが10なので、伏せたカードを確認してから精算します。':'お客様はこの点数でストップ。伏せたカードを開いて、あなたの点数を確認しましょう。';controls=button('伏せたカードを開く','reveal');}
+ if(state.phase==='reveal'){title='めくってみよう。';copy=hand(c.player).natural?'お客様はブラックジャック！ ディーラーの表のカードが10なので、伏せたカードを確認してから精算します。':'お客様はこの点数でストップ。伏せたカードを開いて、あなたの点数を確認しましょう。';controls=button('カードをめくる','reveal');}
  if(state.phase==='procedure'){title='もう1枚引く？ ここで止める？';copy='ディーラーのルールに合わせて選びましょう。';controls=button('もう1枚引く','procedure','primary','draw')+button('勝敗を確認する','procedure','secondary','settle');}
  if(state.phase==='outcome'){title='このラウンドの勝敗は？';copy='21を超えない範囲で、お客様とディーラーの点数を比べます。';controls=Object.entries(names).map(([key,text])=>button(text,'outcome','secondary',key)).join('');}
- if(state.phase==='chips'){const s=settlement(c.player,c.dealer),sum=state.chips.reduce((a,b)=>a+b,0);title=s.winner==='player'?'追加で渡すチップは、何枚？':s.winner==='dealer'?'回収するチップは、何枚？':'そのままにする元のチップは、何枚？';copy=s.winner==='push'?'追加払いはありません。元のチップの枚数をセットしましょう。':'チップをタップして、必要な枚数をセットしましょう。';controls=`<div class="chip-workspace"><div class="chip-buttons">${[5,10,25].map(n=>button(String(n),'chip','chip c'+n,n)).join('')}</div><p class="chip-total" aria-live="polite">セットしたチップ <strong>${sum}</strong> 枚</p><div class="chip-tools">${button('1枚戻す','undo','text-button')}${button('クリア','clear','text-button')}</div></div>`+button('この枚数で確定する','confirm');}
- if(state.phase==='summary'){const s=settlement(c.player,c.dealer);title=state.round===0?'お手本、できました。':'このラウンド、できました！';copy=`${names[s.winner]}。${s.collected?'元の20枚を回収しました。':`元の20枚はお客様へ。追加払いは${s.profit}枚です。`}`;controls=button(state.round===0?'練習をはじめる':state.round===3?'体験の振り返りを見る':'次の練習へ','next');}
+ if(state.phase==='chips'){const s=settlement(c.player,c.dealer),sum=state.chips.reduce((a,b)=>a+b,0);title=s.winner==='player'?'追加で渡すチップは、何枚？':s.winner==='dealer'?'何枚回収する？':'そのままにする元のチップは、何枚？';copy=s.winner==='push'?'追加払いはありません。元のチップの枚数をセットしましょう。':'チップをタップして、必要な枚数をセットしましょう。';controls=`<div class="chip-workspace"><div class="chip-buttons">${[5,10,25].map(n=>button(String(n),'chip','chip c'+n,n)).join('')}</div><p class="chip-total" aria-live="polite">セットしたチップ <strong>${sum}</strong> 枚</p><div class="chip-tools">${button('1枚戻す','undo','text-button')}${button('クリア','clear','text-button')}</div></div>`+button('この枚数で確定する','confirm');}
+ if(state.phase==='summary'){const s=settlement(c.player,c.dealer);title=state.round===0?'お手本、できました。':'ナイスディール！';copy=`${names[s.winner]}。${s.collected?'元の20枚を回収しました。':`元の20枚はお客様へ。追加払いは${s.profit}枚です。`}`;controls=button(state.round===0?'練習をはじめる':state.round===3?'体験の振り返りを見る':'次の練習へ','next');}
  const teach=state.round===0&&['procedure','outcome','chips'].includes(state.phase)?`<p class="demo-tip"><strong>お手本のガイド</strong>${explanation()}</p>`:'';
- const feedback=state.feedback?`<div class="feedback ${state.feedback.kind==='wrong'?'retry':''}" role="status"><strong>${state.feedback.kind==='wrong'?'もう一度、考えてみましょう。':state.feedback.kind==='drawn'?'1枚引きました。':'考え方のヒント'}</strong><p>${explanation()}</p>${button(state.feedback.kind==='wrong'?'もう一度選ぶ':'続ける','dismiss')}</div>`:'';
- app.innerHTML=header()+`<main class="game"><div class="game-top"><div><p class="eyebrow">${r.name}${state.round===0?' / 採点なし': ' / 全3回'}</p><h1>${r.focus}</h1></div><span class="round-progress" aria-label="練習${state.round}/3">${[0,1,2,3].map(i=>`<span class="${i<=state.round?'filled':''}"></span>`).join('')}</span></div>${warning()}<div class="game-layout"><section class="felt" aria-label="ブラックジャックのテーブル"><div class="seat"><div class="seat-title">お客様 <span>${pShown.length?`${hand(pShown).total}点`: '—'}${pShown.length===2&&hand(pShown).natural?' · BLACKJACK':''}</span></div><div class="hand">${pShown.length?pShown.map(x=>card(x)).join(''):'<span class="card-slot">PLAYER</span>'}</div></div><div class="table-center"><span>BLACKJACK PAYS 3 TO 2</span><p><b class="stake-chip">20</b> お客様の元のチップ：20枚</p></div><div class="seat"><div class="hand">${dShown.length?dShown.map((x,i)=>card(x,i===1&&!revealed)).join(''):'<span class="card-slot">DEALER</span>'}</div><div class="seat-title">あなた（ディーラー） <span>${revealed?`${hand(c.dealer).total}点`:'？'}</span></div></div><p class="table-rule">16以下で引く · 17以上で止める</p></section><section class="control-panel" aria-label="ディーラーの操作"><span class="panel-label">${state.phase==='summary'?'ROUND COMPLETE':'YOUR TURN'}</span><h2 tabindex="-1" id="instruction">${title}</h2><p>${copy}</p>${teach}${feedback||`<div class="controls">${controls}</div>${['procedure','outcome','chips'].includes(state.phase)&&state.round>0?button('ヒントを見る','hint','text-button'):''}`}</section></div><div class="game-bottom"><p>音声なしで体験できます。途中経過はこのブラウザに24時間保存。</p>${button('体験を中断する','pause','text-button')}</div></main>`;
+ const feedback=state.feedback?`<div class="feedback ${state.feedback.kind==='wrong'?'retry':''}" role="status"><strong>${state.feedback.kind==='wrong'?'惜しい！':state.feedback.kind==='drawn'?'1枚引きました。':'考え方のヒント'}</strong><p>${explanation()}</p>${button(state.feedback.kind==='wrong'?'もう一度選ぶ':'続ける','dismiss')}</div>`:'';
+ app.innerHTML=header()+`<main class="game"><div class="game-top"><div><h1>${state.round ? `ラウンド ${state.round} / 3` : "お手本ラウンド"}</h1></div><span class="round-progress" aria-label="練習${state.round}/3">${[0,1,2,3].map(i=>`<span class="${i<=state.round?'filled':''}"></span>`).join('')}</span></div>${warning()}<div class="game-layout"><section class="felt" aria-label="ブラックジャックのテーブル"><div class="seat"><div class="seat-title">お客様 <span>${pShown.length?`${hand(pShown).total}点`: '—'}${pShown.length===2&&hand(pShown).natural?' · BLACKJACK':''}</span></div><div class="hand">${pShown.length?pShown.map(x=>card(x)).join(''):'<span class="card-slot">PLAYER</span>'}</div></div><div class="table-center"><p><b class="stake-chip">20</b> お客様の元のチップ：20枚</p></div><div class="seat"><div class="hand">${dShown.length?dShown.map((x,i)=>card(x,i===1&&!revealed)).join(''):'<span class="card-slot">DEALER</span>'}</div><div class="seat-title">あなた（ディーラー） <span>${revealed?`${hand(c.dealer).total}点`:'？'}</span></div></div><p class="table-rule">16以下で引く · 17以上で止める</p></section><section class="control-panel" aria-label="ディーラーの操作"><h2 tabindex="-1" id="instruction">${title}</h2>${['summary','reveal'].includes(state.phase) ? `<p>${copy}</p>` : ''}${teach}${feedback||`<div class="controls">${controls}</div>${['procedure','outcome','chips'].includes(state.phase)&&state.round>0?button('ヒントを見る','hint','text-button'):''}`}</section></div><div class="game-bottom">${button('体験を中断する','pause','text-button')}</div></main>`;
  if(focus){const target=focus==='instruction'?document.querySelector('#instruction'):document.querySelector(`[data-action="${focus.action}"][data-value="${focus.value}"]`);target?.focus({preventScroll:true});}
 }
 function result(){const e=read(RESULT);const s=e&&Number.isFinite(e.completed)&&e.completed<=Date.now()&&Date.now()-e.completed<604800000?replay(e,Date.now(),691200000):null;
@@ -84,12 +84,31 @@ app.addEventListener('click',event=>{
  if(!state||conflict)return;
  const latest=read(KEY);if(storageOK&&(!latest||latest.id!==envelope.id||latest.events.length!==envelope.events.length)){conflict=true;renderGame();return;}
  const input={type:action,revision:state.revision};if(el.dataset.value)input.value=action==='chip'?Number(el.dataset.value):el.dataset.value;
+ const previousDraws=state.draws;
  const next=transition(state,input);if(next===state)return;
  envelope.events.push(input);state=next;write(KEY,envelope);
  renderGame(action==='chip'?{action:'chip',value:el.dataset.value}:'instruction');
+ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+   const hands = app.querySelectorAll('.hand');
+   if (action === 'deal' || state.draws > previousDraws) {
+     const seat = action === 'deal' && state.dealt % 2 ? 0 : 1;
+     hands[seat]?.lastElementChild?.classList.add('card-arrives');
+   } else if (action === 'reveal') {
+     hands[1]?.children[1]?.classList.add('card-turns');
+   } else if (action === 'chip') {
+     const total = app.querySelector('.chip-total');
+     const piece = document.createElement('span');
+     piece.className = 'chip-drop c' + input.value;
+     piece.textContent = input.value;
+     piece.setAttribute('aria-hidden', 'true');
+     total?.append(piece);
+     piece.addEventListener('animationend', () => piece.remove(), {once:true});
+   }
+ }
+
 });
 addEventListener('storage',event=>{if(isPlay&&state&&event.key===KEY){conflict=true;renderGame();}});
 // Expire stored data on the next visit without touching any other site's keys.
 const oldSession=read(KEY);if(oldSession&&!replay(oldSession))remove(KEY);
 const oldResult=read(RESULT);if(oldResult&&(!Number.isFinite(oldResult.completed)||Date.now()-oldResult.completed>604800000))remove(RESULT);
-if(isPlay||path===BASE+'blackjack')welcome();else if(isResult)result();else if(pages[path.slice(BASE.length)])article(pages[path.slice(BASE.length)]);else landing();
+if(isPlay&&!loadSession())start();else if(isPlay||path===BASE+'blackjack')welcome();else if(isResult)result();else if(pages[path.slice(BASE.length)])article(pages[path.slice(BASE.length)]);else landing();
