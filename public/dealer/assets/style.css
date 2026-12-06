@@ -75,3 +75,47 @@ body:has(.school-lp), body:has(.game) { background-color: #fff7e8; }
   box-shadow: 0 1px 0 #513d28; transform: translateY(3px);
 }
 .game .control-panel { border-radius: 28px; }
+
+/* A spotlight over the dealer's table. */
+body:has(.school-lp) {
+  background: radial-gradient(ellipse at 72% 34%, #173a37, #0b191c 64%);
+  color: #faf7eb;
+}
+body:has(.school-lp) :is(.brand-mark, .header .text-link),
+.school-lp .eyebrow { color: #e5c681; }
+.school-lp .hero h1 { color: #faf7eb; }
+.school-lp :is(.lead, .micro), body:has(.school-lp) footer { color: #c0d3cd; }
+.school-lp .school-links { background: #142a2c; }
+.school-lp .hero-art {
+  background: radial-gradient(ellipse at 47% 26%, #398879, #174b43 58%, #102a2b);
+  border: 1px solid #a58a56;
+  box-shadow: inset 0 0 0 8px #152d2d, 0 25px 45px #040c0d88;
+}
+.school-lp .hero-cards { perspective: 700px; }
+.school-lp .hero-cards .card { box-shadow: 3px 12px 16px #001a1a66; }
+.school-lp .hero-actions .primary {
+  color: #24221a; background: linear-gradient(115deg,#ffe5a6,#dfb669);
+  border-color: #ffe0a1; box-shadow: 0 3px 0 #907245;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .school-lp .hero-cards .card {
+    animation: opening-deal .64s cubic-bezier(.16,.85,.3,1) backwards;
+  }
+  .school-lp .hero-cards .tilt-right { animation-delay: .14s; }
+  .school-lp .art-chip { animation: opening-chip .5s .32s ease-out backwards; }
+  .school-lp .chip-two { animation-delay: .42s; }
+  .school-lp .hero-cards { transition: transform .35s ease-out; }
+  @media (hover: hover) {
+    .school-lp .hero-art:hover .hero-cards { transform: translateY(-7px) rotate(-3deg); }
+  }
+  @keyframes opening-deal {
+    from { opacity: 0; translate: 110px -64px; rotate: 28deg; }
+    70% { opacity: 1; }
+    to { opacity: 1; translate: 0 0; rotate: 0deg; }
+  }
+  @keyframes opening-chip {
+    from { opacity: 0; translate: -25px -40px; rotate: -65deg; }
+    72% { translate: 0 3px; }
+    to { opacity: 1; translate: 0 0; rotate: 0deg; }
+  }
+}
