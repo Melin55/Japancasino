@@ -84,11 +84,18 @@ app.addEventListener('click',event=>{
  if(!state||conflict)return;
  const latest=read(KEY);if(storageOK&&(!latest||latest.id!==envelope.id||latest.events.length!==envelope.events.length)){conflict=true;renderGame();return;}
  const input={type:action,revision:state.revision};if(el.dataset.value)input.value=action==='chip'?Number(el.dataset.value):el.dataset.value;
+ const previousPhase = state.phase;
+ const previousRound = state.round;
  const previousDraws=state.draws;
  const next=transition(state,input);if(next===state)return;
  envelope.events.push(input);state=next;write(KEY,envelope);
  renderGame(action==='chip'?{action:'chip',value:el.dataset.value}:'instruction');
  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+   if (state.round !== previousRound) {
+     app.querySelector('.felt')?.classList.add('round-opening');
+   } else if (state.phase !== previousPhase) {
+     app.querySelector('#instruction')?.classList.add('phase-entry');
+   }
    const hands = app.querySelectorAll('.hand');
    if (action === 'deal' || state.draws > previousDraws) {
      const seat = action === 'deal' && state.dealt % 2 ? 0 : 1;
