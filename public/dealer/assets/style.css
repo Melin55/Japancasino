@@ -119,3 +119,15 @@ body:has(.school-lp) :is(.brand-mark, .header .text-link),
     to { opacity: 1; translate: 0 0; rotate: 0deg; }
   }
 }
+
+.school-logo {
+  display: block;
+  width: auto;
+  max-width: min(48vw, 195px);
+  height: auto;
+  max-height: 42px;
+  object-fit: contain;
+  background: white;
+  padding: 4px 8px;
+  border-radius: 3px;
+}
