@@ -12,7 +12,7 @@ function start(){envelope={version:VERSION,id:crypto.randomUUID(),started:Date.n
 const button=(text,action,cls='primary',value='')=>`<button class="${cls}" data-action="${action}" ${value!==''?`data-value="${value}"`:''}>${text}</button>`;
 const link=(text,url,cls='primary')=>`<a class="${cls}" href="${url}">${text}</a>`;
 const card=(value,hidden=false,angle='')=>`<span class="card ${hidden?'back':/[♥♦]/.test(value)?'red':''} ${angle}" role="img" aria-label="${hidden?'伏せたカード':value}">${hidden?'<span>JCS</span>':`<b>${value.slice(0,-1)}<small>${value.slice(-1)}</small></b><i>${value.slice(-1)}</i>`}</span>`;
-const header=()=>`<header class="header"><a class="brand" href="${BASE}"><span class="brand-mark">♠</span><span>JCS <small>はじめてのディーラー体験</small></span></a><a class="text-link" href="${BASE}guide/blackjack/">遊び方</a></header>`;
+const header=()=>`<header class="header"><a class="brand" href="${BASE}"><img class="school-logo" src="${BASE}assets/jcs-logo.png" width="242" height="210" alt="日本カジノスクール ディーラー体験トップ"></a><a class="text-link" href="${BASE}guide/blackjack/">遊び方</a></header>`;
 const footer=()=>`<footer><p>JCS DEALER EXPERIENCE <span>｜ 学習用プロトタイプ</span></p><nav><a href="${BASE}faq/">よくある質問</a><a href="${BASE}privacy/">プライバシー</a><a href="${BASE}terms/">利用について</a></nav><small>現金・景品・換金を伴わない体験です。学校の公式監修は未実施です。</small></footer>`;
 function warning(){return storageOK?'':'<p class="notice" role="status">このブラウザでは途中経過を保存できません。この画面を開いたままお楽しみください。</p>';}
 function landing() {
