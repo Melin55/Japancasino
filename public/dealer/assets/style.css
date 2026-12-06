@@ -62,3 +62,16 @@ body:has(.school-lp) { background: #fff; }
     35% { box-shadow: 0 0 0 4px rgb(209 151 60 / 40%), 0 0 18px rgb(209 151 60 / 24%); }
   }
 }
+
+body:has(.school-lp), body:has(.game) { background-color: #fff7e8; }
+.school-lp .hero h1 { color: #184b40; letter-spacing: -.04em; line-height: 1.15; }
+.school-lp .hero-art { border-radius: 48% 48% 18% 18%; background: radial-gradient(ellipse at center,#448c72,#205649); }
+.school-lp .table-ring { border-radius: inherit; }
+.school-lp .hero-actions .primary, .game .controls .primary {
+  background: #ffd077; color: #382a18; border: 2px solid #513d28;
+  border-radius: 40px; box-shadow: 0 4px 0 #513d28;
+}
+.school-lp .hero-actions .primary:active, .game .controls .primary:active {
+  box-shadow: 0 1px 0 #513d28; transform: translateY(3px);
+}
+.game .control-panel { border-radius: 28px; }
