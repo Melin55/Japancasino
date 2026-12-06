@@ -131,3 +131,53 @@ body:has(.school-lp) :is(.brand-mark, .header .text-link),
   padding: 4px 8px;
   border-radius: 3px;
 }
+
+/* Velvet table, brass rail and a three-card opening fan. */
+body:has(.school-lp), body:has(.game) {
+  background: radial-gradient(ellipse at 80% 10%, #552335 0, transparent 45%), #140e18;
+  color: #fff3db;
+}
+.school-lp .hero { gap: clamp(20px,4vw,64px); }
+.school-lp .hero .club-title {
+  font: 900 clamp(4.6rem,9vw,8.2rem)/.8 Georgia,serif;
+  letter-spacing: -.075em;
+  margin: 20px 0 28px;
+}
+.club-title span, .club-title em { display: block; }
+.club-title em { color: #ffcf76; padding-left: .35em; text-shadow: 2px 3px #772a42; }
+.school-lp .hero-art, .game .felt {
+  border: 5px solid #423032;
+  outline: 1px solid #be9458;
+  background: radial-gradient(ellipse at 36% 24%,#ac445d 0,#76263e 36%,#46192e 68%,#2b1426 100%);
+  box-shadow: inset 0 0 0 2px #d0a469, inset 0 0 35px #190b18aa, 0 14px 35px #07040aaa;
+}
+.school-lp .hero-art { border-radius: 46% 46% 20% 20%; }
+.school-lp .table-ring { border: 3px double #ffdc9b99; }
+.hero-cards .fan-back {
+  position: absolute; left: -12%; top: 9%; transform: rotate(-31deg);
+  background: repeating-linear-gradient(45deg,#7b223b 0 3px,#e2ad76 3px 4px,#66223d 4px 8px);
+}
+.hero-cards .fan-back span { color: #602137; }
+.school-lp .art-chip, .game .chip { box-shadow: 0 2px #645048, 0 4px #e4c490, 0 7px #6f443d, 2px 11px 10px #190b1866; }
+.school-lp .school-links { background: #291b29; }
+.game .control-panel { background: linear-gradient(145deg,#372635,#221c29); color: #fff5e7; border-color: #795965; }
+.game .control-panel > p { color: #e6d7d8; }
+.game .control-panel .feedback { color: #243431; }
+.game .text-button, body:has(.game) .header .text-link { color: #ffda96; }
+.game .round-progress .filled { background: #f4c778; }
+.game .seat-title span, .game .table-rule, .game .table-center p { color: #ffedda; }
+.game .game-top h1 { font-weight: 800; letter-spacing: .04em; }
+.game .chip-total strong { color: #ffda96; }
+@media (prefers-reduced-motion: no-preference) {
+  .school-lp .hero-art::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(110deg, transparent 38%, #fff2cf28 49%, transparent 60%);
+    animation: velvet-light 1.4s ease-out both;
+  }
+  @keyframes velvet-light { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
+}
+@media (max-width:650px) {
+  .school-lp .hero { position: relative; padding-top: 10px; }
+  .school-lp .hero .club-title { font-size: clamp(4.4rem,17vw,6rem); }
+  .school-lp .hero-art { height: 240px; }
+}
