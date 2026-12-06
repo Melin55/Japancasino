@@ -15,8 +15,32 @@ const card=(value,hidden=false,angle='')=>`<span class="card ${hidden?'back':/[�
 const header=()=>`<header class="header"><a class="brand" href="${BASE}"><span class="brand-mark">♠</span><span>JCS <small>はじめてのディーラー体験</small></span></a><a class="text-link" href="${BASE}guide/blackjack/">遊び方</a></header>`;
 const footer=()=>`<footer><p>JCS DEALER EXPERIENCE <span>｜ 学習用プロトタイプ</span></p><nav><a href="${BASE}faq/">よくある質問</a><a href="${BASE}privacy/">プライバシー</a><a href="${BASE}terms/">利用について</a></nav><small>現金・景品・換金を伴わない体験です。学校の公式監修は未実施です。</small></footer>`;
 function warning(){return storageOK?'':'<p class="notice" role="status">このブラウザでは途中経過を保存できません。この画面を開いたままお楽しみください。</p>';}
-function landing(){app.innerHTML=header()+`<main><section class="hero"><div class="hero-copy"><p class="eyebrow">はじめての一歩は、ここから。</p><h1>カードを配る側、<br>ちょっと体験して<br class="desktop">みませんか。</h1><p class="lead">いつもと違う、テーブルの向こう側へ。<br>ブラックジャックを通して、<br>ディーラーの仕事を楽しく体験。</p><div class="hero-actions">${link('無料でディーラー体験',BASE+'blackjack/play/')}<p class="micro">約3分 <span>・</span> 登録不要 <span>・</span> 音声なしでOK</p></div></div><div class="hero-art" aria-label="緑のテーブルに並んだトランプとチップ" role="img"><div class="table-ring"></div><span class="art-label">WELCOME TO THE OTHER SIDE</span><div class="hero-cards">${card('A♠',false,'tilt-left')}${card('K♥',false,'tilt-right')}</div><span class="art-chip chip-one">25</span><span class="art-chip chip-two">10</span><span class="art-chip chip-three">5</span><div class="art-note"><span>♧</span> 知識ゼロから、大丈夫。</div><span class="art-bottom">BLACKJACK · DEALER EXPERIENCE</span></div></section><section class="steps-section"><div class="section-title"><p class="eyebrow">体験するのは、こんな仕事。</p><h2>配って、見極めて、届ける。</h2><p>お手本のあとに、3つの練習。間違えても、何度でも。</p></div><div class="steps"><article><span class="step-symbol">♠</span><h3>カードを配る</h3><p>お客様と自分に、交互に1枚ずつ。ディーラーの視点に慣れてみましょう。</p></article><article><span class="step-symbol">21</span><h3>勝敗を判断する</h3><p>点数とルールを見ながら判断。困ったときはヒントがサポートします。</p></article><article><span class="step-symbol">◎</span><h3>チップを精算する</h3><p>勝敗に合わせてチップを数える。最後までできたら、体験完了です。</p></article></div></section><section class="invite"><div><p class="eyebrow">次は、本物のテーブルで。</p><h2>「できた！」の先を、体験しよう。</h2><p>学校の体験入学については、公式サイトをご確認ください。</p></div><div class="stack">${link('東京校の体験入学を見る','https://casinoschool.co.jp/open-school-tokyo/','secondary')}${link('大阪校の体験入学を見る','https://casinoschool.co.jp/open-school-osaka/','secondary')}</div></section></main>`+footer();}
-function welcome(){const saved=loadSession();app.innerHTML=header()+`<main class="narrow intro"><p class="eyebrow">BLACKJACK / はじめてのディーラー</p><h1>今日のあなたは、<br>ディーラーです。</h1><p class="lead">お客様は1人。まずはお手本、そのあと3つの練習をしてみましょう。</p><div class="instruction"><h2>覚えるのは、この3つ。</h2><ul><li>21を超えない範囲で、点数を比べます。</li><li>ディーラーは16以下で引き、17以上で止めます。</li><li>最初の2枚で21なら「ブラックジャック」です。</li></ul><p>Aは1か11、J・Q・Kは10として数えます。</p></div>${warning()}${saved?`<div class="notice"><strong>前回の続きがあります。</strong><p>${resumeGuide(saved.s)}</p>${button('続きから体験する','resume')}${button('最初からやり直す','restart','text-button')}</div>`:button('お手本からはじめる','start')}<p class="micro">登録不要・音声なし・現金や景品のやりとりはありません。</p></main>`+footer();}
+function landing() {
+  app.innerHTML = header() + `
+    <main class="school-lp">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">BLACKJACK</p>
+          <h1>ディーラー体験</h1>
+          <p class="lead">カードを配って、勝敗を判定。<br>最後にチップを精算しよう。</p>
+          <div class="hero-actions">
+            ${link('ゲームをはじめる', BASE + 'blackjack/play/')}
+            <p class="micro">約3分 ／ 無料・登録不要</p>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="table-ring"></div>
+          <div class="hero-cards">${card('A♠',false,'tilt-left')}${card('K♥',false,'tilt-right')}</div>
+          <span class="art-chip chip-one">25</span><span class="art-chip chip-two">10</span>
+        </div>
+      </section>
+      <nav class="school-links" aria-label="体験入学">
+        <strong>日本カジノスクール 体験入学</strong>
+        <a href="https://casinoschool.co.jp/open-school-tokyo/">東京校</a>
+        <a href="https://casinoschool.co.jp/open-school-osaka/">大阪校</a>
+      </nav>
+    </main>` + footer();
+}
+function welcome(){const saved=loadSession();app.innerHTML=header()+`<main class="narrow intro"><p class="eyebrow">BLACKJACK / はじめてのディーラー</p><h1>ブラックジャック</h1><p class="lead">お手本1回と練習3回で体験します。</p><details class="instruction"><summary>基本ルールを見る</summary><ul><li>21を超えない範囲で、点数を比べます。</li><li>ディーラーは16以下で引き、17以上で止めます。</li><li>最初の2枚で21なら「ブラックジャック」です。</li></ul><p>Aは1か11、J・Q・Kは10として数えます。</p></details>${warning()}${saved?`<div class="notice"><strong>前回の続きがあります。</strong><p>${resumeGuide(saved.s)}</p>${button('続きから体験する','resume')}${button('最初からやり直す','restart','text-button')}</div>`:button('お手本からはじめる','start')}</main>`+footer();}
 const names={player:'お客様の勝ち',dealer:'ディーラーの勝ち',push:'引き分け'};
 function explanation(){const c=cards(state),p=hand(c.player),d=hand(c.dealer),s=settlement(c.player,c.dealer);
  if(state.phase==='procedure')return p.natural?'お客様は最初の2枚で21＝ブラックジャックです。ディーラーにブラックジャックがなければ、カードを追加せず勝敗確認へ進みます。':d.total<=16?`ディーラーは${d.total}。16以下なので、もう1枚引きます。`:`ディーラーは${d.total}${d.soft?'（Aを11で数えるソフトハンド）':''}。17以上なので、引かずに勝敗確認へ進みます。`;
