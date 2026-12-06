@@ -20,8 +20,8 @@ function landing() {
     <main class="school-lp">
       <section class="hero">
         <div class="hero-copy">
-          <p class="eyebrow">♠ ブラックジャック</p>
-          <h1>さあ、<br>配ってみよう！</h1>
+          <p class="eyebrow">ディーラー体験</p>
+          <h1 class="club-title" aria-label="ブラックジャック"><span>BLACK</span><em>JACK</em></h1>
           <p class="lead">今日のディーラーは、あなた。</p>
           <div class="hero-actions">
             ${link('テーブルにつく', BASE + 'blackjack/play/')}
@@ -29,7 +29,7 @@ function landing() {
           </div>
         </div>
         <div class="hero-art" aria-hidden="true"><div class="table-ring"></div>
-          <div class="hero-cards">${card('A♠',false,'tilt-left')}${card('K♥',false,'tilt-right')}</div>
+          <div class="hero-cards">${card('',true,'fan-back')}${card('A♠',false,'tilt-left')}${card('K♥',false,'tilt-right')}</div>
           <span class="art-chip chip-one">25</span><span class="art-chip chip-two">10</span>
         </div>
       </section>
