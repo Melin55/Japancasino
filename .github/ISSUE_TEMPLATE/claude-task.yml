@@ -1,0 +1,20 @@
+name: Claudeへの実装依頼
+description: 手動起動のClaude implementationワークフローで実装する要件
+body:
+  - type: textarea
+    id: request
+    attributes:
+      label: 実現したいこと
+      description: 対象画面・現在の問題・変更後の動作を具体的に記入してください。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 完了条件
+      description: どの操作で何が起きれば完了かを書いてください。
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: 'Issue作成だけでは起動しません。Actions → Claude implementation → Run workflowで、このIssue番号を指定してください。パスワードやAPIキーは記載しないでください。'
