@@ -70,6 +70,11 @@ export function transition(state,event) {
   else return state;
   s.revision++;return s;
 }
+export function resumeGuide(state) {
+  if(!state||!Number.isInteger(state.round)||state.round<0||state.round>=ROUNDS.length) return null;
+  if(state.round===0) return `お手本から再開・練習は残り${ROUNDS.length-1}回`;
+  return `${ROUNDS[state.round].name}から再開・現在の練習を含めて残り${ROUNDS.length-state.round}回`;
+}
 export function replay(envelope,now=Date.now(),maxAge=86400000) {
   if(!envelope||envelope.version!==VERSION||typeof envelope.id!=='string'||!Number.isFinite(envelope.started)||envelope.started>now||now-envelope.started>maxAge||!Array.isArray(envelope.events)||envelope.events.length>1000) return null;
   let state=initial();

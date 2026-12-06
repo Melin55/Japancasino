@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {VERSION,ROUNDS,hand,outcome,dealerAction,settlement,initial,cards,transition,replay} from '../public/dealer/assets/engine.js';
+import {VERSION,ROUNDS,hand,outcome,dealerAction,settlement,initial,cards,transition,replay,resumeGuide} from '../public/dealer/assets/engine.js';
 const hands=[
  [['A♠','6♥'],17,true,false], [['A♠','6♥','10♣'],17,false,false],
  [['A♠','A♥','9♣'],21,true,false], [['A♠','A♥','9♣','K♦'],21,false,false],
@@ -71,5 +71,11 @@ test('wrong settlement keeps chips for manual editing; hint cannot advance',()=>
  const revision=s.revision;act('chip',5);assert.equal(s.revision,revision);
  act('dismiss');act('undo');act('chip',10);act('chip',10);act('confirm');
  assert.equal(s.phase,'summary');assert.equal(s.records[0].independent,false);
+});
+test('resume guide shows current round and remaining practices',()=>{
+ assert.equal(resumeGuide({round:0}),'お手本から再開・練習は残り3回');
+ assert.equal(resumeGuide({round:1}),'練習 1から再開・現在の練習を含めて残り3回');
+ assert.equal(resumeGuide({round:3}),'練習 3から再開・現在の練習を含めて残り1回');
+ assert.equal(resumeGuide(null),null);assert.equal(resumeGuide({round:9}),null);
 });
 test('each scripted round has unique physical cards',()=>{for(const r of ROUNDS){const cs=[...r.player,...r.dealer,...r.extra];assert.equal(new Set(cs).size,cs.length);}});
