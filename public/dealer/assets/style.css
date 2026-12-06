@@ -138,7 +138,7 @@ body:has(.school-lp) :is(.brand-mark, .header .text-link),
   height: auto;
   max-height: 42px;
   object-fit: contain;
-  background: white;
+  background: transparent;
   padding: 4px 8px;
   border-radius: 3px;
 }
