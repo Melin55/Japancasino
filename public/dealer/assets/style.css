@@ -49,3 +49,16 @@ body:has(.school-lp) { background: #fff; }
   .game .control-panel { padding: 16px; }
   .game .table-rule { margin-top: 2px; }
 }
+
+.feedback.retry {
+  border-inline-start: 4px solid #c18938;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .feedback.retry {
+    animation: guide-highlight 750ms ease-out;
+  }
+  @keyframes guide-highlight {
+    0%, 100% { box-shadow: 0 0 0 0 transparent; }
+    35% { box-shadow: 0 0 0 4px rgb(209 151 60 / 40%), 0 0 18px rgb(209 151 60 / 24%); }
+  }
+}
