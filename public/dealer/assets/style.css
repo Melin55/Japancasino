@@ -236,3 +236,33 @@ body:has(.narrow) :is(footer, .lead, .micro, .article p, .result-invite p) { col
   @keyframes title-arrival { from { opacity: .4; transform: translateY(7px); } }
   @keyframes medal-arrival { from { opacity: .2; transform: perspective(500px) rotateY(-70deg) scale(.75); } }
 }
+
+.deal-finale {
+  position: fixed; inset: 0; overflow: auto; isolation: isolate;
+  display: grid; place-items: safe center; text-align: center;
+  background: radial-gradient(ellipse at center, #85223e, #411527 48%, #140e18 85%);
+  color: #fff2d6;
+}
+.deal-finale section { padding: 2rem 1rem; }
+.deal-finale h1 {
+  margin: 0; font: italic 900 clamp(5rem, 16vmin, 12rem)/.82 Georgia, serif;
+  letter-spacing: -.075em; transform: rotate(-5deg); outline: none;
+  text-shadow: 0 4px #a47740, 0 9px #421627, 0 18px 32px #140611;
+}
+.deal-finale h1 span, .deal-finale h1 em { display: block; }
+.deal-finale h1 em { color: #ffdc82; }
+.deal-finale p { max-width: 32rem; margin: 2rem auto 1rem; }
+.deal-finale .primary { border-radius: 2rem; color: #281a0d; background: linear-gradient(165deg,#fff2bd,#d8af66 50%,#ffdf92); }
+@media (prefers-reduced-motion: no-preference) {
+  .deal-finale h1 { animation: deal-stamp .62s cubic-bezier(.2,.8,.2,1) both; }
+  .deal-finale::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(115deg,transparent 34%,#ffd58455 47%,transparent 59%);
+    animation: velvet-light .9s ease-out both;
+  }
+  @keyframes deal-stamp {
+    from { opacity: 0; transform: scale(1.65) rotate(-13deg); }
+    68% { opacity: 1; transform: scale(.95) rotate(-4deg); }
+    to { transform: scale(1) rotate(-5deg); }
+  }
+}
