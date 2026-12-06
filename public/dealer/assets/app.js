@@ -57,8 +57,7 @@ function renderGame(focus=null){
  if(state.phase==='procedure'){title='もう1枚いく？';copy='ディーラーのルールに合わせて選びましょう。';controls=button('もう1枚引く','procedure','primary','draw')+button('勝敗を確認する','procedure','secondary','settle');}
  if(state.phase==='outcome'){title='勝ったのはどっち？';copy='21を超えない範囲で、お客様とディーラーの点数を比べます。';controls=Object.entries(names).map(([key,text])=>button(text,'outcome','secondary',key)).join('');}
  if(state.phase==='chips'){const s=settlement(c.player,c.dealer),sum=state.chips.reduce((a,b)=>a+b,0);title=s.winner==='player'?'追加で渡すチップは、何枚？':s.winner==='dealer'?'何枚回収する？':'そのままにする元のチップは、何枚？';copy=s.winner==='push'?'追加払いはありません。元のチップの枚数をセットしましょう。':'チップをタップして、必要な枚数をセットしましょう。';controls=`<div class="chip-workspace"><div class="chip-buttons">${[5,10,25].map(n=>button(String(n),'chip','chip c'+n,n)).join('')}</div><p class="chip-total" aria-live="polite">セットしたチップ <strong>${sum}</strong> 枚</p><div class="chip-tools">${button('1枚戻す','undo','text-button')}${button('クリア','clear','text-button')}</div></div>`+button('これで決まり！','confirm');}
- if(state.phase==='summary'){const s=settlement(c.player,c.dealer);title='ナイスディール！';copy=`${names[s.winner]}。${s.collected?'元の20枚を回収しました。':`元の20枚はお客様へ。追加払いは${s.profit}枚です。`}`;controls=button(state.round===0?'練習をはじめる':state.round===3?'体験の振り返りを見る':'次の練習へ','next');}
- if (state.round === 0 && state.phase === 'summary') {
+ if(state.phase==='summary'){const s=settlement(c.player,c.dealer);copy=`${names[s.winner]}。${s.collected?'元の20枚を回収しました。':`元の20枚はお客様へ。追加払いは${s.profit}枚です。`}`;controls=button(state.round===0?'練習をはじめる':state.round===3?'体験の振り返りを見る':'次の練習へ','next');
    app.innerHTML = `<main class="deal-finale">
      <section aria-labelledby="finale-title">
        <h1 id="finale-title" lang="en" tabindex="-1"><span>NICE</span> <em>DEAL!!</em></h1>
